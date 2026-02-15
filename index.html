@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Montserrat', sans-serif; background: #000; color: #ffccdd; }
+        .stars, .twinkling { position: absolute; inset: 0; z-index: -2; background: transparent url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/stars.png') repeat top center; }
+        .twinkling { background: transparent url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/1231630/twinkling.png') repeat top center; animation: move-twink-back 200s linear infinite; }
+        @keyframes move-twink-back { from { background-position: 0 0; } to { background-position: -10000px 5000px; } }
+        .glass-card { position: relative; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10, 0, 30, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255, 105, 180, 0.4); border-radius: 30px; padding: 40px 25px; width: 92%; max-width: 420px; text-align: center; box-shadow: 0 15px 50px rgba(199, 21, 133, 0.3); z-index: 10; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: #ff69b4; margin-bottom: 15px; text-shadow: 0 0 20px #c71585; }
+        .intro { font-size: 1.05rem; margin-bottom: 35px; opacity: 0.9; line-height: 1.4; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+        .img-item { width: 85px; height: 85px; object-fit: contain; cursor: pointer; border-radius: 18px; box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .img-item:active { transform: scale(1.18); box-shadow: 0 12px 35px #ff1493; }
+        .btn-romantic { background: linear-gradient(45deg, #ff69b4, #c71585); color: white; border: none; padding: 16px 55px; border-radius: 50px; font-size: 1.15rem; font-weight: 500; cursor: pointer; box-shadow: 0 10px 30px rgba(199, 21, 133, 0.45); margin: 20px auto 10px; display: block; }
+        .btn-romantic:active { transform: scale(0.95); }
+        .signature { font-size: 0.9rem; opacity: 0.7; margin-top: 15px; font-style: italic; }
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 200; justify-content: center; align-items: center; }
+        .overlay-content { background: rgba(20, 0, 40, 0.92); border-radius: 25px; padding: 35px 28px; max-width: 92%; text-align: center; position: relative; box-shadow: 0 20px 60px #c71585; }
+        .close-btn { position: absolute; top: 12px; right: 22px; font-size: 3rem; cursor: pointer; color: #ff69b4; font-weight: bold; }
+        .bouquet-img { width: 220px; margin-bottom: 25px; }
+        .message-text { font-size: 1.35rem; line-height: 1.7; font-style: italic; color: #ffccdd; }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="glass-card">
+        <h1>Para ti ✨</h1>
+        <p class="intro">Hay personas que iluminan tus días con cada mirada... Toca cada diamante para un pensamiento mío...</p>
+        
+        <div class="grid">
+            <img src="https://gallery.yopriceville.com/var/resizes/Free-Clipart-Pictures/Hearts-PNG/Pink_Diamond_Heart_Clipart.png?width=600" class="img-item" onclick="showOverlay('overlay1')">
+            <img src="https://gallery.yopriceville.com/var/resizes/Free-Clipart-Pictures/Hearts-PNG/Pink_Diamond_Heart_Clipart.png?width=600" class="img-item" onclick="showOverlay('overlay2')">
+            <img src="https://gallery.yopriceville.com/var/resizes/Free-Clipart-Pictures/Hearts-PNG/Pink_Diamond_Heart_Clipart.png?width=600" class="img-item" onclick="showOverlay('overlay3')">
+            <img src="https://gallery.yopriceville.com/var/resizes/Free-Clipart-Pictures/Hearts-PNG/Pink_Diamond_Heart_Clipart.png?width=600" class="img-item" onclick="showOverlay('overlay4')">
+            <img src="https://gallery.yopriceville.com/var/resizes/Free-Clipart-Pictures/Hearts-PNG/Pink_Diamond_Heart_Clipart.png?width=600" class="img-item" onclick="showOverlay('overlay5')">
+            <img src="https://gallery.yopriceville.com/var/resizes/Free-Clipart-Pictures/Hearts-PNG/Pink_Diamond_Heart_Clipart.png?width=600" class="img-item" onclick="showOverlay('overlay6')">
+        </div>
+        
+        <button class="btn-romantic" onclick="showOverlay('overlayFinal')">Ver regalo ♥</button>
+
+        <!-- Toque final cariñoso y discreto -->
+        <div class="signature">Att: López con cariño ♡</div>
+    </div>
+
+    <!-- Overlays -->
+    <div id="overlay1" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlay1')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img" alt="Ramo rosas">
+            <div class="message-text">Hay días en que solo con verte sonreír ya siento que el mundo está un poquito más bonito. Gracias por ser esa persona que hace que todo luzca diferente cuando estás cerca.</div>
+        </div>
+    </div>
+
+    <div id="overlay2" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlay2')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img">
+            <div class="message-text">No sé cómo explicarlo, pero cada vez que hablamos o coincidimos, el tiempo se siente más corto y más lindo al mismo tiempo. Eso solo pasa contigo.</div>
+        </div>
+    </div>
+
+    <div id="overlay3" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlay3')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img">
+            <div class="message-text">Eres de esas personas que, sin intentarlo, hacen que los demás quieran ser mejores versiones de sí mismos. Y yo definitivamente quiero serlo cuando estoy cerca de ti.</div>
+        </div>
+    </div>
+
+    <div id="overlay4" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlay4')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img">
+            <div class="message-text">Hay momentos en los que solo pienso en lo afortunado que soy de conocerte. Y luego me doy cuenta de que esos momentos son casi todos los días.</div>
+        </div>
+    </div>
+
+    <div id="overlay5" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlay5')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img">
+            <div class="message-text">No sé si te lo han dicho mucho, pero tienes una forma de hacer que las cosas simples se sientan especiales. Y eso es algo que no encuentro en nadie más.</div>
+        </div>
+    </div>
+
+    <div id="overlay6" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlay6')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img">
+            <div class="message-text">A veces me quedo pensando en lo fácil que es sonreír cuando estás en la misma habitación. Y en lo mucho que me gustaría que eso pasara más seguido.</div>
+        </div>
+    </div>
+
+    <div id="overlayFinal" class="overlay">
+        <div class="overlay-content">
+            <span class="close-btn" onclick="closeOverlay('overlayFinal')">×</span>
+            <img src="https://www.pngmart.com/files/19/Rose-Flower-Bouquet-PNG-Image.png" class="bouquet-img">
+            <div class="message-text">Aunque el mundo esté lleno de gente, hay personas que simplemente brillan diferente. Tú eres una de esas... y yo solo quería que lo supieras hoy con estas flores que nunca se marchitan. Gracias por existir justo como eres.</div>
+        </div>
+    </div>
+
+    <script>
+        function showOverlay(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeOverlay(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+
+</body>
+              </html>
